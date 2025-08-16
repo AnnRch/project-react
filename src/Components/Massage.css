@@ -1,0 +1,14 @@
+.massages-table{
+    display: flex;
+    padding: 20px;
+    align-items: start;
+    justify-content: space-between;
+    gap:20px; 
+}
+
+.link-div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}

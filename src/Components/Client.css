@@ -1,0 +1,40 @@
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    background-color: rgb(210, 181, 235);
+    padding: 25px;
+}
+
+.paragraph{
+    display: flex;
+    background-color: rgb(231, 210, 185);
+    padding: 10px;
+    width: 30%;
+    border-radius: 5px;
+}
+
+.client-table{
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    align-items: start;
+    gap:20px;
+    margin: auto;
+    font-size: larger;
+    font-weight: bolder;
+}
+
+table{
+    border-radius: 10px;
+}
+
+th {
+    padding: 15px;
+}
+
+td {
+    padding: 15px;
+}
+

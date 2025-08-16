@@ -1,0 +1,24 @@
+.client-container{
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    padding: 20px;
+    justify-content: space-between;
+    align-items: start;
+    border-radius: 10px;
+    background-color: rgb(229, 133, 100);
+    color: azure;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.div-link{
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    align-items: center;
+}
+
+/* button{
+    padding: 5px 20px;
+} */

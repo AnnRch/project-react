@@ -1,0 +1,68 @@
+.listbox{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    /* width: 25%; */
+    background-color: rgb(170, 151, 229);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+}
+
+.div-label{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 20px;
+    font-size: larger;
+    font-weight: bolder;
+    color: #434343;
+}
+
+button {
+    color: #434343;
+}
+
+.form-container{
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: left;
+    width: 50%;
+    border-radius: 10px;
+    background-color: rgb(229, 133, 100);
+    color: rgb(231, 245, 245);
+    padding: 20px;
+    margin: auto;
+    margin-top: 15px;
+}
+
+.client-request{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* .client-response{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 10px;
+    width: 25%;
+} */
+
+table {
+    margin: auto;
+}
+
+table th:hover {
+    cursor: pointer;
+    background-color: #eb3907;
+    color: azure;
+}

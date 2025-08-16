@@ -1,0 +1,23 @@
+.container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 15px;
+    width: 40%;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: rgb(166, 230, 208);
+}
+
+.sub-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30%;
+    padding: 20px;
+    border: #434343;
+    border-radius: 10px;
+    color:rgb(86, 5, 24);
+}
+
