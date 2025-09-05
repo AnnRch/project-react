@@ -31,7 +31,8 @@ useEffect(() => {
 },[]);//empty dependency array = run once
 
 function deleteClient(email){
-  fetch(`http://localhost:8082/clients/delete/${email}`,{
+
+    fetch(`http://localhost:8082/clients/delete/${email}`,{
       method: "DELETE",
                 headers: {
                   "Content-Type": "application/json",
@@ -39,6 +40,7 @@ function deleteClient(email){
                 },
   });
     setClients(prev => prev.filter(item => item.email != email));
+
 }
 
   return (
@@ -56,7 +58,6 @@ function deleteClient(email){
                     <tr>
                         <th>Name</th>
                         <th>Phone</th>
-                        <th>Notes</th>
                         {roles.includes("ROLE_ADMIN") && <th>Remove</th>}
                     </tr>
                 </thead>
@@ -65,11 +66,10 @@ function deleteClient(email){
                     <tr key={client.id}>
                       <th><Link to={`/clients/${client.email}`}>{client.name}</Link></th>
                       <th>{client.phone}</th>
-                      <th>{client.notes}</th>
                       {roles.includes("ROLE_ADMIN") && 
                         <th>
                           <button type='submit' onClick={() => deleteClient(client.email)}>
-                            Cancel
+                            Delete
                           </button>
                         </th>
                       }     

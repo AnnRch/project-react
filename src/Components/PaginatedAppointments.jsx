@@ -143,6 +143,21 @@ async function selectBySalonAndMaster(){
     }
 }
 
+async function selectByDate(){
+    try{
+            await fetch(`http://localhost:8082/appointments/paginated/${date}?page=${page}&size=${pageSize}&sortBy=${sortField}&direction=${sortOrder}`,{
+                headers: {'Authorization': `Berear ${token}`}
+            })
+            .then(resp => resp.json())
+            .then(data => {
+                setAppointments(data);
+                console.log(data);
+            })
+    }catch(err){
+        console.log(err);
+    }
+}
+
 async function selectBySalonAndDate(){
     try{
         await fetch(`http://localhost:8082/appointments/salons/${selectedSalon}/${date}`,{
@@ -178,6 +193,9 @@ async function filter(){
     if(selectedSalon && !selectedMaster && !date){
         selectBySalon();
     }
+    else if (date && !selectedSalon){
+        selectByDate();
+    }
     else if (selectedSalon && selectedMaster && !date){
         selectBySalonAndMaster();
     }
@@ -190,7 +208,8 @@ async function filter(){
 }
 
  async function deleteAppointment(id){
-        try{
+    
+            try{
             const response = await fetch(`http://localhost:8082/appointments/delete/${id}`,{
                 method: "DELETE",
                 headers: {
@@ -202,6 +221,25 @@ async function filter(){
 
         }catch(err){
             console.log(err);
+        }
+    
+    }
+
+
+    async function updateAmount(id, amount){
+        try{
+
+            await fetch(`http://localhost:8082/appointments/update/${id}/${amount}`,{
+                method: "PATCH",
+                headers: {'Authorization': `Bearer ${token}`}
+            })
+                setAppointments(prev => 
+                    prev.map(item => 
+                                item.id === id 
+                                    ? {...item, totalAmount: amount, status: "CONFIRMED"} 
+                                    : item));
+        }catch(error){
+            console.log(error);
         }
     }
 
@@ -243,7 +281,7 @@ async function filter(){
                     </div>
                      <input type="date" value={date} onChange={e => setDate(e.target.value)}></input>   
                      <button type='submit' disabled={!selectedSalon && !date} onClick={filter}>Filter</button> 
-                     {roles.includes("ROLE_ADMIN") && <button type='submit' onClick={() => navigate("/appointments/create")}>Add new</button> }   
+                     {roles.includes("ROLE_ADMIN") && <button type='submit' onClick={() => navigate("/appointments/create")}>Add new</button> }  
                      <button type='submit' disabled={!selectedSalon || !selectedMaster || !date}
                         onClick={() => navigate(`/appointments/times/${selectedSalon}/${selectedMaster}/${date}`)}>Get master info</button>
                 </div>
@@ -281,7 +319,9 @@ async function filter(){
                     <th onClick={() => handleSort("totalAmount")}>
                         Total cost {sortField === "totalAmount" ? (sortOrder === "asc" ? "↑" : "↓") : ""}
                     </th>
-                    <th>Cancel</th>
+                    <th>Status</th>
+                    {roles.includes("ROLE_ADMIN") && <th>Cancel</th>}
+                    
                 </tr>
             </thead>
             <tbody>
@@ -308,10 +348,22 @@ async function filter(){
                                     <td>{appointment.timeDTO}</td>
                                     <td>{appointment.clientEmail}</td>
                                     <td>{appointment.cabinetID}</td>
-                                    <td>{appointment.totalAmount}</td>
-                                    <td>
-                                        <button type='submit' onClick={() => deleteAppointment(appointment.id)}>Cancel</button>
+                                    <td>{appointment.totalAmount}
+                                        {appointment.totalAmount < parseInt(appointment.massageName.substring
+                                         (  appointment.massageName.indexOf('n') + 2, 
+                                            appointment.massageName.lastIndexOf(' ')    
+                                         ))
+                                         && 
+                                         <button type='submit' onClick={() => updateAmount(appointment.id, appointment.totalAmount * 2)}>Full pay</button>
+                                        }
                                     </td>
+                                    <td>{appointment.status}</td>
+
+                                    {roles.includes("ROLE_ADMIN") && 
+                                        <td>
+                                            <button type='submit' onClick={() => deleteAppointment(appointment.id)}>Cancel</button>
+                                        </td>
+                                    }
                                 </tr>
                             ))
                     )

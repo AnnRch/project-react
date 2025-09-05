@@ -4,10 +4,18 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({children}){
 
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [isAuthenticated, setIsAuthenticated] = useState(
+        !!localStorage.getItem('token')
+    );
 
-    const logIn = () => setIsAuthenticated(true);
-    const logOut = () => setIsAuthenticated(false);
+    const logIn = (token) => {
+        localStorage.setItem('token', token);
+        setIsAuthenticated(true);
+    }
+    const logOut = () => {
+        localStorage.removeItem('token');
+        setIsAuthenticated(false);
+    }
 
     return(
         <AuthContext.Provider value={{isAuthenticated, logIn, logOut}}>

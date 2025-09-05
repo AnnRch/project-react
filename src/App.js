@@ -42,22 +42,41 @@ import { AuthProvider } from './Components/AuthProvider';
 import { BrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from './Components/ProtectedRoute';
 import { Link } from 'react-router-dom';
+import { DeleteCabinetForm } from './Components/DeleteCabinetForm';
+import UpdateAppointmentForm from './Components/UpdateAppointmentForm';
+import AddUserForm from './Components/AddUserForm';
+import { useEffect } from 'react';
+
 
 function App() {
 
-
+useEffect(() => {
+  localStorage.clear();
+}, []);
 
   return (
 <div>
-    <ProtectedRoute>
-        <Navbar />
-    </ProtectedRoute>
-    
+
+    {/* <LoginForm /> */}
+
     <Routes>
 
         <Route path="/login" element={<LoginForm />}></Route>
 
-        <Route path="/nav" element={<Navbar/>}></Route>
+        <Route path="/users/create" element={<AddUserForm />}></Route>
+
+        <Route path="/nav" element={
+          <ProtectedRoute>
+               <Navbar/>
+          </ProtectedRoute>
+           
+          }>
+
+          </Route>
+
+        {/* <ProtectedRoute>
+          <Navbar />
+        </ProtectedRoute> */}
 
         <Route path="/admins" element={
           <ProtectedRoute>
@@ -70,8 +89,6 @@ function App() {
         <Route path="/admins/create" element={<AddAdminForm />}></Route>
         <Route path="/admins/delete/:email" element={<DeleteAdminForm />}></Route>
         <Route path="/admins/update/:email" element={<UpdateAdminForm />}></Route>
-
-
 
 
         <Route path="/clients" element={
@@ -120,6 +137,15 @@ function App() {
             </ProtectedRoute>
           }>
           </Route>
+
+          <Route path="/salons/paginated" element={
+            <ProtectedRoute>
+              <Salons />
+            </ProtectedRoute>
+          }>
+
+          </Route>
+
          <Route path="/salons/create" element={<AddSalonForm />}></Route>
          <Route path="/salons/update/:id" element={<UpdateSalonForm />}></Route>
          <Route path="/salons/delete/:id" element={<DeleteSalonForm />}></Route>
@@ -138,11 +164,13 @@ function App() {
         <Route path="/cabinets/:id" element={<Cabinet />}></Route>  
         <Route path="/cabinets/update/:id" element={<UpdateCabinetForm />}></Route> 
         <Route path="/cabinets/create" element={<AddCabinetForm />}></Route> 
+        {/* <Route path="/cabinets/delete/:id" element={<DeleteCabinetForm />}></Route> */}
 
         <Route path="/appointments" element={<Appointments />}></Route>
          <Route path="/appointments/:id" element={<Appointment />}></Route>
 
         <Route path="/appointments/create" element={<AddAppointmentForm />}></Route>
+        {/* <Route path="/appointments/update/:id" element={<UpdateAppointmentForm />}></Route>   */}
 
 
         <Route path="/appointments/paginated" element={
@@ -151,6 +179,7 @@ function App() {
           </ProtectedRoute>
           }>
           </Route>
+
 
 
         <Route path="/appointments/times/:salonId/:masterEmail/:date" element={<MasterAvailableTimes />}></Route>

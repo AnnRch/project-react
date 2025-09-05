@@ -8,6 +8,16 @@ function Salons() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
+
+  const [page, setPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const pageSize = 3;
+
+  const [sortField, setSortField] = useState("dateDTO");
+  const [sortOrder, setSortOrder] = useState("desc");
+
+
+
   let roles = [];
   const token = localStorage.getItem("token");
 
@@ -15,24 +25,40 @@ function Salons() {
     roles = jwtDecode(token).roles || [];
   }
 
+
 useEffect(() => {
 
-  fetch('http://localhost:8082/salons',{
+  fetch(`http://localhost:8082/salons/paginated?page=${page}&size=${pageSize}&sortBy=${sortField}&direction=${sortOrder}`,{
     headers:{'Authorization': `Bearer ${token}`}
   })
   .then(res=>res.json())
   .then(data=>{
-    setSalons(data);
+    setSalons(data.content);
+    setTotalPages(data.totalPages);
     setLoading(false);
     console.log(data);
   })
   .catch(err=>console.log(err));
-},[]);//empty dependency array = run once
+},[page, sortField, sortOrder]);//empty dependency array = run once
 
+
+const handleSort = (field) => {
+    if(field === sortField){
+        setSortOrder(prev => (prev === "asc" ? "desc" : "asc"));
+    }
+    else {
+        setSortField(field);
+        setSortOrder("asc");
+    }
+    console.log(sortField);
+};
 
   return (
     <div className="App">
         <div className='table-div'>
+          <p className='link-para'>
+              {roles.includes("ROLE_ADMIN") && <Link to="/salons/create">Create New Salon</Link>}    
+          </p>
             <table border="1" cellPadding={10}>
             <thead>
                 <tr>
@@ -47,7 +73,12 @@ useEffect(() => {
                 </tr>
             </thead>
             <tbody>
-                {salons.map((salon) => (
+            {salons.length === 0 ? (
+                        <tr><td colSpan="11">Loading...</td></tr>
+                    )
+                    :
+            (
+                salons.map((salon) => (
                     <tr key={salon.id}>
                         <td><Link to={`/salons/${salon.id}`}>{salon.name}</Link></td>   
                         <td>{salon.city}</td>
@@ -73,13 +104,23 @@ useEffect(() => {
                         }
         
                     </tr>
-                ))}
+                )))}
             </tbody>
         </table>
         </div>
-        <p className='link-para'>
-            {roles.includes("ROLE_ADMIN") && <Link to="/salons/create">Create New Salon</Link>}    
-        </p>
+
+        <div>
+            <button onClick={() => setPage(p => Math.max(p - 1, 0))} 
+                    disabled={page === 0}>
+                Prev        
+            </button>
+            <span>Page {page + 1} of {totalPages}</span>
+            <button onClick={() => setPage(p => Math.min(p + 1, totalPages - 1))}
+                    disabled={page >= totalPages - 1}>
+                 Next           
+            </button>
+        </div>
+
     </div>
   );
 }

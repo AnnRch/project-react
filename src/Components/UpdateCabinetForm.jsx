@@ -57,14 +57,17 @@ function UpdateCabinetForm(){
         <div className='client-container'>
             <form onSubmit={handleSubmit} className='client-container'>
                 <label>
-                    Name:
-                    <input name="number" value={cabinet.number} onChange={handleChangeNumeric}/>
+                    Number:
+                    <input type="number" name="number" value={cabinet.number} onChange={handleChangeNumeric}/>
                 </label>
         
                 <label>
-                    Duration:<input name="bedSize" value={cabinet.bedSize} 
-                                onChange={handleChange}>
-                        </input>
+                    Bed size:
+                    <select name="bedSize" value={cabinet.bedSize} onChange={handleChange}>
+                        <option value="">Select an option</option>
+                        <option value="higher">Higher</option>
+                        <option value="lower">Lower</option>
+                    </select>
                 </label>
                 
                 <button type="submit">Update cabinet</button>

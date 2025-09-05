@@ -63,6 +63,7 @@ async function getSalon(salonID){
                     <th>Bed size</th>
                     <th>Salon</th>
                     {roles.includes("ROLE_ADMIN") && <th>Update</th>}
+                    {roles.includes("ROLE_ADMIN") && <th>Delete</th>}
                 </tr>
             </thead>
             <tbody>
@@ -73,7 +74,9 @@ async function getSalon(salonID){
                         <tr key={cabinet.id}>
                            <td>{cabinet.number}</td>
                            <td>{cabinet.bedSize}</td>
+                        
                            <td><button type="submit" 
+                                       disabled={!cabinet.salonID} 
                                     onClick={() => navigate(`/salons/${cabinet.salonID}`) }>                               
                                     Salon {cabinet.salonID}
                                 </button>
@@ -85,6 +88,13 @@ async function getSalon(salonID){
                                     </button>
                                 </td>
                             }   
+                            {/* {roles.includes("ROLE_ADMIN") &&
+                                <td>
+                                    <button type="submit" onClick={() => navigate(`/cabinets/delete/${cabinet.id}`)}>
+                                        Delete
+                                    </button>
+                                </td>
+                            }    */}
                         </tr>
                     ))
                 )

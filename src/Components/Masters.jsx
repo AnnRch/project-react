@@ -10,10 +10,12 @@ function Masters() {
   const navigate = useNavigate();
 
   let roles = [];
+  let userName = "";
   const token = localStorage.getItem("token");
 
   if(token){
     roles = jwtDecode(token).roles || [];
+    userName = jwtDecode(token).sub || "";
   }
 
 useEffect(() => {
@@ -69,8 +71,8 @@ async function deleteMaster(email){
                 <tr>
                     <th>Name</th>
                     <th>Phone</th>
-                    {roles.includes("ROLE_ADMIN") &&  <th>Update</th>}
-                    {roles.includes("ROLE_ADMIN") &&  <th>Remove</th>}
+                    <th>Update</th>
+                    <th>Remove</th>
                 </tr>
             </thead>
             <tbody>
@@ -83,22 +85,19 @@ async function deleteMaster(email){
                             <td><Link to={`/masters/${master.email}`}>{master.name}</Link></td>
                             <td>{master.phone}</td>
                             
-                                {roles.includes("ROLE_ADMIN") &&
+                                
                                 <td>
-                                    <button  onClick={() => navigate(`/masters/update/${master.email}`)}>
+                                    <button disabled={userName !== master.name}  onClick={() => navigate(`/masters/update/${master.email}`)}>
                                         Update
                                     </button>
                                  </td>
-                                }
-                            
-                            
-                                { roles.includes("ROLE_ADMIN") && 
+                               
                                 <td>
-                                    <button onClick={()=> navigate(`/masters/delete/${master.email}`)}>
+                                    <button disabled={!roles.includes("ROLE_ADMIN")} onClick={()=> navigate(`/masters/delete/${master.email}`)}>
                                         Remove
                                     </button>
                                  </td>           
-                                }        
+                                  
                             
                        </tr>        
                     )))
