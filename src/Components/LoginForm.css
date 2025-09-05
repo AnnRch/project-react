@@ -6,3 +6,11 @@
     padding: 20px;
     align-self: center;
 }
+
+.div-buttons{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}

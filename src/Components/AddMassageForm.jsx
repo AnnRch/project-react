@@ -2,10 +2,21 @@ import React, {useState} from 'react';
 import {api} from './api';
 // import './MasterForm.css';
 import './AddClient.css';
+import * as yup from 'yup';
 
 function AddMassageForm(){
+
+    const schema = yup.object().shape({
+            name: yup.string().required("Name is required"),
+            duration: yup.number().min(20).required("Duration is required"),
+            price: yup.number().integer().required("The price is required")
+        });
+
+
     const [massage, setMassage] = useState(
         {name: "", duration: "",price:""});
+    
+    const [errors, setErrors] = useState();    
        
     const handleChange = e => 
         setMassage  ({...massage, [e.target.name]: e.target.value});
@@ -15,6 +26,10 @@ function AddMassageForm(){
     async function handleSubmit(e){
         e.preventDefault();
         try{
+
+            await schema.validate(massage, { abortEarly: false });
+            setErrors({});
+
             const response = await fetch(`http://localhost:8082/massages/create`,{
                 method: "POST",
                 headers: {
@@ -23,11 +38,28 @@ function AddMassageForm(){
                 },
                 body: JSON.stringify(massage),
             });
+
+            if(!response.ok){
+                throw new Error("Network response was not ok");
+            }
+
+            alert("Created successfully");
+
             console.log(response);
             const data = await response.json();
             console.log("Saved: " + data);   
 
         }catch(err){
+            if(err.name === 'ValidationError'){
+                const errObj = {};
+                err.inner.forEach(er => {
+                   errObj[er.path] = er.message; 
+                });
+                setErrors(errObj);
+            }
+            else {
+                alert('Error: ' + err.message);
+            }
             console.log(err);
         }
     }

@@ -1,0 +1,12 @@
+.error-container{
+    display: flex;
+    width: 20%;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    margin: auto;
+    padding: 20px;
+    background-color: rgb(241, 209, 229);
+    border-radius: 10px;
+    color: #434343;
+}

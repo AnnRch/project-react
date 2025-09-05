@@ -2,15 +2,33 @@ import React, {useState, useEffect} from 'react';
 import { Link } from "react-router-dom";
 import { useParams } from 'react-router-dom';
 import './AddClient.css';
+import * as yup from 'yup';
 
 
 function UpdateSalonForm(){
+
+    const timeSchema = yup.string()
+                            .required("Open time is required")
+                            .matches(/^([01]\d|2[0-3]):([0-5]\d)$/, "Time in HH:mm format")
+    
+        const schema = yup.object().shape({
+                    name: yup.string().required("Name is required"),
+                    city: yup.string().required("City is requrired"),
+                    street: yup.string().required("Street is requrired"),
+                    number: yup.string().required("Number is requrired"),
+                    openTime: timeSchema,
+                    closedTime : timeSchema
+                });
+
     const {id} = useParams();
     const [salon, setSalon] = useState(
         {name: "", city: "", street: "", number: ""}); 
     
 
     const [loading, setLoading] = useState(true);
+
+    const [errors, setErrors] = useState();
+
     const token = localStorage.getItem("token");
     
     useEffect(() => {
@@ -29,13 +47,14 @@ function UpdateSalonForm(){
         setSalon  ({...salon, [e.target.name]: e.target.value});
 
 
-    // const handleChangeNumeric = e => 
-    //     setMassage ({...massage, [e.target.name]: +e.target.value});
-
 
     async function handleSubmit(e){
         e.preventDefault();
         try{
+
+            await schema.validate(salon, { abortEarly: false });
+            setErrors({});
+
             const response = await fetch(`http://localhost:8082/salons/update/${id}`,{
                 method: "PATCH",
                 headers: {
@@ -44,12 +63,32 @@ function UpdateSalonForm(){
                 },
                 body: JSON.stringify(salon),
             });
+
+            if(!response.ok){
+                    throw new Error("Network response was not ok");
+                }
+
+                alert("Updated successfully");
+
+
             console.log(response);
             console.log(JSON.stringify(salon));
             const data = await response.json();
             console.log("Saved: " + data);   
 
         }catch(err){
+
+            if(err.name === 'ValidationError'){
+                const errObj = {};
+                err.inner.forEach(er => {
+                   errObj[er.path] = er.message; 
+                });
+                setErrors(errObj);
+            }
+            else {
+                alert('Error: ' + err.message);
+            }
+
             console.log(err);
         }
     }

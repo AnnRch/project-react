@@ -5,6 +5,8 @@ function AddCabinetForm(){
     const [cabinet, setCabinet] = useState(
         {number: "", bedSize: 0});
 
+    const [selectedBedSize, setSelectedBedSize] = useState();   
+
     const handleChange = e => 
         setCabinet  ({...cabinet, [e.target.name]: e.target.value});
 
@@ -34,12 +36,17 @@ function AddCabinetForm(){
         <div >
             <form onSubmit={handleSubmit} className='client-container'>
                 <label>
-                    Name:
-                    <input name="number" value={cabinet.number} onChange={handleChange}></input>
+                    Number:
+                    <input type="number" name="number" value={cabinet.number} onChange={handleChange}></input>
                 </label>
-                
+        
                 <label>
-                    Email:<input name="bedSize" value={cabinet.bedSize} onChange={handleChange}></input>
+                    Bed size:
+                    <select name="bedSize" value={cabinet.bedSize} onChange={handleChange}>
+                        <option value="">Select an option</option>
+                        <option value="higher">Higher</option>
+                        <option value="lower">Lower</option>
+                    </select>
                 </label>
 
                 <button type="submit">Add cabinet</button>

@@ -14,6 +14,7 @@ function Master(){
     const [selectedValue, setSelectedValue] = useState('');
     const [loading, setLoading] = useState(true);
 
+
     let roles =[];
     let sub = "";
     const token = localStorage.getItem("token");
@@ -113,9 +114,10 @@ async function handleSubmit(e){
         <div className="general-container">
             <div className="master-info">
             
+            <Link to='/users/create'>Create link</Link>
                  <UserInfo user={master} /> 
                 {roles.includes("ROLE_ADMIN")  && <Link to={`/masters/delete/${master.email}`}>Delete current master</Link>}
-                {sub === master.name && <Link to={`/masters/update/${master.email}`}>Update current master</Link>}
+                {sub === master.email && <Link to={`/masters/update/${master.email}`}>Update current master</Link>}
             </div>
             <div className="table-div">
                 <table>

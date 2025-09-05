@@ -7,6 +7,9 @@ function AddAppointmentForm(){
     const [admins, setAdmins] = useState([]);
     const [clients, setClients] = useState([]);
     const [massages, setMassages] = useState([]);
+    const [selectedMassage, setSelectedMassage] = useState({
+        name:"", duration:"", price:""
+    });
     const [salons, setSalons] = useState([]);
     const [masters, setMasters] = useState([]);
     const [cabinets, setCabinets] = useState([]);
@@ -18,7 +21,9 @@ function AddAppointmentForm(){
         massageID: "",
         clientEmail: "",
         adminEmail: "",
-        cabinetID: ""
+        cabinetID: "",
+        totalAmount: ""
+        // status: ""
     });
        
     const navigate = useNavigate();
@@ -39,6 +44,18 @@ function AddAppointmentForm(){
             ...prev,
             massageID: value
         }))
+    
+        if(value){
+            fetch(`http://localhost:8082/massages/${value}`,{
+                headers:{'Authorization': `Bearer ${token}`}
+            })
+            .then(resp => resp.json())
+            .then(data => {
+                setSelectedMassage(data);
+                console.log(data.price);
+            })
+        }
+
     };
 
     const handleDate = (e) => {
@@ -81,7 +98,6 @@ function AddAppointmentForm(){
         }))
     };
 
-
     const handleCabinet = (e) => {
         const {value} = e.target;
         setAppointment(prev => ({
@@ -89,6 +105,14 @@ function AddAppointmentForm(){
             cabinetID: value
         }))
     };
+
+    const handleTotalAmount = (e) => {
+        const {value} = e.target;
+        setAppointment(prev => ({
+            ...prev,
+            totalAmount: value
+        }));
+    }; 
 
     useEffect(() => {
         try{
@@ -290,6 +314,14 @@ function AddAppointmentForm(){
                                 </option>
                             ))
                         }
+                </select>
+                <label>Payment amount: </label>
+                <select name='totalAmount' value={appointment.totalAmount}
+                        onChange={handleTotalAmount}
+                >
+                    <option value="">Select an option</option>
+                    <option value={selectedMassage.price}>{selectedMassage.price}</option>
+                    <option value={parseInt(selectedMassage.price / 2)}>{parseInt(selectedMassage.price / 2)}</option>
                 </select>
                 {/* </div>            */}
                 <button type="submit">Add appointment</button>
